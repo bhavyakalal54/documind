@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101a3a">
+  <title>DocuMind — Smart Document Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">D</span><span>docu<span class="brand-light">mind</span></span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav-links">
+        <button class="nav-link active" data-filter="all"><span>▦</span> All documents <b id="allCount">0</b></button>
+        <button class="nav-link" data-filter="recent"><span>◷</span> Recent</button>
+        <button class="nav-link" data-filter="starred"><span>☆</span> Favourites</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="storage-card">
+          <div class="storage-icon">✦</div>
+          <strong>Your space, organized.</strong>
+          <p>Keep your important files together and easy to find.</p>
+          <button class="text-button" id="sidebarUpload">Upload a file <span>↗</span></button>
+        </div>
+        <div class="profile">
+          <div class="avatar">BK</div>
+          <div><strong>Bhavya Kalal</strong><small>Personal workspace</small></div>
+          <span class="profile-dots">•••</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuToggle" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumbName">All documents</strong></div>
+        <div class="top-actions">
+          <span class="secure-label"><i></i> Private workspace</span>
+          <button class="avatar small-avatar" title="Profile">BK</button>
+        </div>
+      </header>
+
+      <section class="welcome-row">
+        <div>
+          <div class="eyebrow"><span class="sparkle">✦</span> YOUR DIGITAL WORKSPACE</div>
+          <h1>Everything in <span>one place.</span></h1>
+          <p class="subtitle">A calmer way to manage, find, and keep track of your documents.</p>
+        </div>
+        <button class="primary-button" id="uploadButton"><span>＋</span> Upload document</button>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card"><div class="stat-top"><span>Total documents</span><span class="stat-symbol purple">▤</span></div><strong id="totalStat">0</strong><small>Files in your workspace</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Favourites</span><span class="stat-symbol yellow">☆</span></div><strong id="starStat">0</strong><small>Quick access files</small></article>
+        <article class="stat-card"><div class="stat-top"><span>File types</span><span class="stat-symbol blue">⌘</span></div><strong id="typeStat">0</strong><small>Different formats</small></article>
+      </section>
+
+      <section class="documents-section">
+        <div class="section-heading">
+          <div><h2 id="sectionTitle">Your documents</h2><p>All your files, neatly organized.</p></div>
+          <div class="view-label">OVERVIEW <span class="view-dot"></span></div>
+        </div>
+        <div class="toolbar">
+          <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search documents..." aria-label="Search documents"><kbd>⌘ K</kbd></label>
+          <select id="sortSelect" aria-label="Sort documents"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="name">Name A–Z</option><option value="size">Largest first</option></select>
+          <button class="filter-button" id="typeFilter">☷ <span>All types</span></button>
+        </div>
+
+        <div class="drop-zone" id="dropZone">
+          <div class="drop-icon">↑</div><div><strong>Drop files here to upload</strong><p>or <button id="browseButton" class="inline-link">browse your computer</button></p></div>
+        </div>
+
+        <div class="file-list-head"><span>NAME</span><span>TYPE</span><span>DATE ADDED</span><span>SIZE</span><span></span></div>
+        <div class="file-list" id="fileList"></div>
+        <div class="empty-state" id="emptyState" hidden><div class="empty-art">▤</div><h3>No documents found</h3><p>Try another search or upload your first document.</p><button class="primary-button" id="emptyUpload">Upload a document</button></div>
+        <div class="list-footer"><span id="resultCount">Showing 0 documents</span><span>Made for a more organized you <b>✦</b></span></div>
+      </section>
+      <footer>© 2026 DocuMind <span>Thoughtfully organized.</span></footer>
+    </main>
+  </div>
+
+  <input type="file" id="fileInput" multiple hidden accept=".pdf,.txt,.png,.jpg,.jpeg,.webp,.doc,.docx,.xls,.xlsx,.ppt,.pptx">
+  <div class="toast" id="toast" role="status"></div>
+  <div class="modal-backdrop" id="previewModal" hidden>
+    <div class="preview-modal">
+      <div class="modal-header"><div><span class="modal-kicker">DOCUMENT PREVIEW</span><h3 id="previewTitle">Preview</h3></div><button class="icon-button" id="closePreview" aria-label="Close preview">✕</button></div>
+      <div class="preview-content" id="previewContent"></div>
+      <div class="modal-footer"><span id="previewMeta"></span><button class="secondary-button" id="downloadPreview">Download file</button></div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
